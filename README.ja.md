@@ -44,4 +44,8 @@ echo '{"schema":"santei.request/0.1", ...}' | .lake/build/bin/santei
 
 ## ライセンス
 
-sanri と同じ GPL-3.0 です。
+Copyright (C) 2026 skoba. このリポジトリのコードと文書は、派生元の sanri と同じ
+[GNU General Public License v3.0](LICENSE) で提供します。
+
+公式の点数表、マスター、通知と、それらを変換または抜粋したデータは、このライセンスの対象外です。
+権利はそれぞれの権利者にあります。

@@ -49,4 +49,8 @@ Official fee schedules and master files are not included and must not be committ
 
 ## License
 
-GPL-3.0, the same as sanri.
+Copyright (C) 2026 skoba. The code and documents in this repository are provided under the
+[GNU General Public License v3.0](LICENSE), the same as sanri, from which this engine is derived.
+
+The license does not extend to the official fee schedules, master files and notices, or to data
+converted or extracted from them. Those belong to their respective owners.
