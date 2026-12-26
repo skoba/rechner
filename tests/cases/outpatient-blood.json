@@ -1,0 +1,3913 @@
+[
+ {
+  "name": "採血例は429点になる",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 429,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ],
+   "schema": "rechner.result/0.1",
+   "id": "visit-1",
+   "excluded": [],
+   "basis": {
+    "ruleDate": "2026-10-22"
+   }
+  }
+ },
+ {
+  "name": "内訳に根拠条項が付き、出典を引ける",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "lines": [
+    {
+     "rules": [
+      "primary/D005/item/5",
+      "notice/D005/paragraph/4"
+     ]
+    },
+    {
+     "rules": [
+      "unclassified/outpatient-chemistry-composition",
+      "notice/D007/paragraph/4"
+     ]
+    },
+    {
+     "rules": [
+      "unclassified/outpatient-judgment-composition",
+      "notice/D026/paragraph/2"
+     ]
+    },
+    {
+     "rules": [
+      "unclassified/outpatient-collection-composition"
+     ]
+    }
+   ],
+   "sources": {
+    "primary/D005/item/5": {
+     "location": "PDF176頁 D005の5",
+     "edition": "2026-10-22取得版"
+    },
+    "notice/D026/paragraph/2": {
+     "location": "PDF402頁 D026(2)"
+    }
+   }
+  }
+ },
+ {
+  "name": "当月に血液学的検査の初回日が過ぎていれば304点",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [
+     {
+      "category": "hematological",
+      "firstPerformed": "2026-10-05"
+     }
+    ],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 304,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 144
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "前月の判断料は当月に影響しない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [
+     {
+      "category": "hematological",
+      "firstPerformed": "2026-09-30"
+     }
+    ],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 429,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "初回実施日が診療日と同じなら初回日を過ぎていない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [
+     {
+      "category": "hematological",
+      "firstPerformed": "2026-10-22"
+     }
+    ],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 429,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "当日に静脈採取を算定済みなら採取料は0点",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": [
+     "2026-10-22"
+    ]
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 389,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "別の日の採取料は影響しない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": [
+     "2026-10-21"
+    ]
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 429,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "回路からの採血なら採取料は0点",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": true,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 389,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "ヤッフェ法のクレアチニンは除かれ、理由と条項が付く",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "jaffe"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 423,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 93
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ],
+   "excluded": [
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "reason": "creatinineByJaffe",
+     "rules": [
+      "notice/D007/paragraph/4"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "BCP改良法でないアルブミンは除かれる",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "bcg"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 423,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 93
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ],
+   "excluded": [
+    {
+     "id": "t6",
+     "reason": "albuminMethodNotListed",
+     "rules": [
+      "primary/D007/item/1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "四項目ずつ別の採血なら包括点数にならない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 2
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 2,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 2
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 2
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 430,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 100
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "履歴が無いと決まらない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "history.month"
+    },
+    {
+     "fact": "history.day"
+    }
+   ]
+  }
+ },
+ {
+  "name": "履歴の確認範囲が月初を含まないと決まらない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-10",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "history.month"
+    }
+   ]
+  }
+ },
+ {
+  "name": "履歴の確認範囲が当日を含まないと採取料が決まらない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-21",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "history.day"
+    }
+   ]
+  }
+ },
+ {
+  "name": "判断料の履歴の欄が無ければ0件とみなさない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "history.month"
+    }
+   ]
+  }
+ },
+ {
+  "name": "測定法が無いと決まらない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "tests[t2].method"
+    },
+    {
+     "fact": "tests[t6].method"
+    }
+   ]
+  }
+ },
+ {
+  "name": "測定法が要る検査が無ければ測定法は要らない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 423,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 93
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "回路採血かどうかが不明なら決まらない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "collection.fromCircuit"
+    }
+   ]
+  }
+ },
+ {
+  "name": "年齢が無いと決まらない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {},
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "patient.ageYears"
+    }
+   ]
+  }
+ },
+ {
+  "name": "ほかの包括が無いことの確認が要る",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "setting.noOtherBundling"
+    }
+   ]
+  }
+ },
+ {
+  "name": "採取の方法が無いと決まらない",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "collection.kind"
+    }
+   ]
+  }
+ },
+ {
+  "name": "足りない事実は一度に全部返す",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {},
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-21",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "undetermined",
+   "missing": [
+    {
+     "fact": "patient.ageYears"
+    },
+    {
+     "fact": "tests[t2].method"
+    },
+    {
+     "fact": "history.day"
+    }
+   ]
+  }
+ },
+ {
+  "name": "6歳未満は理由を付けて未対応と返す",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 5
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "ageUnderSix"
+    }
+   ]
+  }
+ },
+ {
+  "name": "6歳は対象になる",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 6
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "determined",
+   "total": 429,
+   "lines": [
+    {
+     "part": "bloodCount",
+     "points": 21
+    },
+    {
+     "part": "chemistry",
+     "points": 99
+    },
+    {
+     "part": "judgment",
+     "points": 269
+    },
+    {
+     "part": "collection",
+     "points": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "入院は未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "inpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "notOutpatient"
+    }
+   ]
+  }
+ },
+ {
+  "name": "保険診療でなければ未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": false,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "notInsuredCare"
+    }
+   ]
+  }
+ },
+ {
+  "name": "ほかの包括があれば未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": false
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "otherBundling"
+    }
+   ]
+  }
+ },
+ {
+  "name": "静脈以外の採取は未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "capillary",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "collectionKind"
+    }
+   ]
+  }
+ },
+ {
+  "name": "範囲外の検査は未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    },
+    {
+     "id": "t9",
+     "code": "crp",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "unknownTest",
+     "detail": "crp"
+    }
+   ]
+  }
+ },
+ {
+  "name": "同じ採血での同じ検査の反復は未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    },
+    {
+     "id": "t9",
+     "code": "bun",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "duplicateTest"
+    }
+   ]
+  }
+ },
+ {
+  "name": "血算の反復は未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    },
+    {
+     "id": "t9",
+     "code": "cbc",
+     "draw": 2
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "duplicateTest"
+    }
+   ]
+  }
+ },
+ {
+  "name": "検査が無ければ未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "noChargeableTest"
+    }
+   ]
+  }
+ },
+ {
+  "name": "算定できる検査が残らなければ未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "a",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "jaffe"
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "noChargeableTest"
+    }
+   ]
+  }
+ },
+ {
+  "name": "規則を確認していない月は未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-11-01",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "serviceDate"
+    }
+   ]
+  }
+ },
+ {
+  "name": "未対応の理由があれば足りない事実も添える",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {},
+   "setting": {
+    "kind": "inpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "notOutpatient"
+    }
+   ],
+   "missing": [
+    {
+     "fact": "patient.ageYears"
+    }
+   ]
+  }
+ },
+ {
+  "name": "存在しない日付は不正",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-32",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "形の違う日付は不正",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "20261022",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "負の年齢は不正",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": -1
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "知らない版の要求は不正",
+  "request": {
+   "schema": "rechner.request/9",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "検査の id の重複は不正",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t0",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "知らない判断料の区分は不正",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [
+     {
+      "category": "x",
+      "firstPerformed": "2026-10-05"
+     }
+    ],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "確認範囲の前後が逆なら不正",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-23",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "測定法の値が知らないものなら不正",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "unknown"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "知らない項目名は不正（書き誤りを見逃さない）",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": [],
+    "judgement": []
+   }
+  },
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "JSON でない行は不正",
+  "raw": "{",
+  "expect": {
+   "status": "invalid"
+  }
+ },
+ {
+  "name": "同じ検査を違う測定法で行った場合は未対応",
+  "request": {
+   "schema": "rechner.request/0.1",
+   "id": "visit-1",
+   "serviceDate": "2026-10-22",
+   "patient": {
+    "ageYears": 40
+   },
+   "setting": {
+    "kind": "outpatient",
+    "insuredCare": true,
+    "noOtherBundling": true
+   },
+   "tests": [
+    {
+     "id": "t0",
+     "code": "cbc",
+     "draw": 1
+    },
+    {
+     "id": "t1",
+     "code": "bun",
+     "draw": 1
+    },
+    {
+     "id": "t2",
+     "code": "creatinine",
+     "draw": 1,
+     "method": "enzymatic"
+    },
+    {
+     "id": "t3",
+     "code": "ast",
+     "draw": 1
+    },
+    {
+     "id": "t4",
+     "code": "alt",
+     "draw": 1
+    },
+    {
+     "id": "t5",
+     "code": "totalProtein",
+     "draw": 1
+    },
+    {
+     "id": "t6",
+     "code": "albumin",
+     "draw": 1,
+     "method": "modifiedBCP"
+    },
+    {
+     "id": "t7",
+     "code": "gammaGT",
+     "draw": 1
+    },
+    {
+     "id": "t8",
+     "code": "uricAcid",
+     "draw": 1
+    },
+    {
+     "id": "t9",
+     "code": "creatinine",
+     "draw": 2,
+     "method": "jaffe"
+    }
+   ],
+   "collection": {
+    "kind": "venous",
+    "fromCircuit": false,
+    "duringSurgery": false,
+    "sharedProcedureClaimed": false
+   },
+   "history": {
+    "from": "2026-10-01",
+    "to": "2026-10-22",
+    "judgments": [],
+    "venousCollectionClaimed": []
+   }
+  },
+  "expect": {
+   "status": "unsupported",
+   "reasons": [
+    {
+     "code": "mixedMethods",
+     "detail": "creatinine"
+    }
+   ]
+  }
+ }
+]
