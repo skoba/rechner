@@ -1,0 +1,20 @@
+name = "santei-engine"
+version = "0.1.0"
+defaultTargets = ["santei"]
+testDriver = "santeiTest"
+
+[[require]]
+name = "sanri"
+git = "https://github.com/skoba/sanri"
+rev = "1e93851519e492ca583b2862781b6b0c1c935d7c"
+
+[[lean_lib]]
+name = "Santei"
+
+[[lean_exe]]
+name = "santei"
+root = "Main"
+
+[[lean_exe]]
+name = "santeiTest"
+root = "tests.Main"
