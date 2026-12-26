@@ -1,7 +1,7 @@
-import Santei.Decode
+import Rechner.Decode
 
 /-! 要求を評価し、結果を JSON にする。 -/
-namespace Santei
+namespace Rechner
 
 open Lean
 open Sanri.Logic (SourceRef)
@@ -115,8 +115,8 @@ def respond (line : String) : Json :=
   let (id, fields) := match result with
     | .ok (id, fields) => (id, fields)
     | .error message => (none, [("status", toJson "invalid"), ("message", toJson message)])
-  Json.mkObj <| [("schema", toJson "santei.result/0.1"), ("basis", Json.mkObj
+  Json.mkObj <| [("schema", toJson "rechner.result/0.1"), ("basis", Json.mkObj
     [("sanri", toJson sanriRevision), ("ruleDate", toJson ruleDate)])] ++
     (id.map fun i => ("id", toJson i)).toList ++ fields
 
-end Santei
+end Rechner

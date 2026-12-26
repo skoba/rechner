@@ -1,4 +1,4 @@
-import Santei
+import Rechner
 open Lean
 
 /-! `tests/cases/*.json` の `request` をエンジンに渡し、`expect` に書いた項目がすべて一致するかを見る。
@@ -21,7 +21,7 @@ def revisionMatches : IO Bool := do
   let manifest ← IO.ofExcept (Json.parse (← IO.FS.readFile "lake-manifest.json"))
   let packages := ((manifest.getObjValD "packages").getArr?).toOption.getD #[]
   return packages.any fun p =>
-    p.getObjValD "name" == "sanri" && p.getObjValD "rev" == Json.str Santei.sanriRevision
+    p.getObjValD "name" == "sanri" && p.getObjValD "rev" == Json.str Rechner.sanriRevision
 
 def main : IO UInt32 := do
   let mut failed := 0
@@ -38,7 +38,7 @@ def main : IO UInt32 := do
       let line := match case.getObjVal? "raw" with
         | .ok (.str raw) => raw
         | _ => (case.getObjValD "request").compress
-      let problems := mismatch "$" (case.getObjValD "expect") (Santei.respond line)
+      let problems := mismatch "$" (case.getObjValD "expect") (Rechner.respond line)
       unless problems.isEmpty do
         failed := failed + 1
         IO.println s!"FAIL {name}"

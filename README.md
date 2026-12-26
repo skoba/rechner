@@ -1,4 +1,7 @@
-# santei-engine
+# rechner
+
+*Rechner* is German for "calculator"; the Japanese word for a claim, *rezeputo*, also comes from
+German (*Rezept*).
 
 A small billing calculator for Japanese outpatient care, derived from the
 [sanri](https://github.com/skoba/sanri) logical model. It reads one JSON request per line on
@@ -42,7 +45,7 @@ the clauses were transcribed correctly from the official text.
 ```sh
 lake build
 lake test
-echo '{"schema":"santei.request/0.1", ...}' | .lake/build/bin/santei
+echo '{"schema":"rechner.request/0.1", ...}' | .lake/build/bin/rechner
 ```
 
 Official fee schedules and master files are not included and must not be committed.

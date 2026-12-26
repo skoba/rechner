@@ -1,11 +1,11 @@
 import Lean.Data.Json
 import Sanri.History
-import Santei.Diagnose
+import Rechner.Diagnose
 
 /-! JSON の要求を sanri の `Context` に直す。
 書かれていない事実を既定値で補わない。足りない事実（`missing`）と扱えない理由（`reasons`）を
 途中で止まらずに集める。形の誤りは `Except` のエラーにする。 -/
-namespace Santei
+namespace Rechner
 
 open Lean
 open Sanri.CaseStudies.OutpatientBloodTests
@@ -178,7 +178,7 @@ def decode (json : Json) : Decode Request := do
   let json ← object "$" ["schema", "id", "serviceDate", "patient", "setting", "tests",
     "collection", "history"] json
   let schema ← required String json "" "schema"
-  unless schema == "santei.request/0.1" do throw s!"schema: 知らない版 {schema}"
+  unless schema == "rechner.request/0.1" do throw s!"schema: 知らない版 {schema}"
   let id ← field? String json "" "id"
   let day ← parseDate "serviceDate" (← required String json "" "serviceDate")
   unless supportedDate day do outOfScope "serviceDate"
@@ -213,4 +213,4 @@ def decode (json : Json) : Decode Request := do
         item := .venousBlood, ageYears := age, bloodCircuitSampling := circuit
         duringSurgery := surgery, commonProcedureClaimedSameDay := shared } } }
 
-end Santei
+end Rechner

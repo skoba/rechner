@@ -1,4 +1,6 @@
-# santei-engine
+# rechner
+
+名前の rechner は、ドイツ語で「計算機」の意味です。「レセプト」もドイツ語の Rezept に由来します。
 
 [sanri](https://github.com/skoba/sanri) の論理モデルから派生させた、外来診療報酬の小さな算定エンジンです。
 標準入力から 1 行 1 件の JSON を読み、標準出力に 1 行 1 件の結果を返します。
@@ -37,7 +39,7 @@
 ```sh
 lake build
 lake test
-echo '{"schema":"santei.request/0.1", ...}' | .lake/build/bin/santei
+echo '{"schema":"rechner.request/0.1", ...}' | .lake/build/bin/rechner
 ```
 
 公式の点数表とマスターは含みません。コミットもしないでください。

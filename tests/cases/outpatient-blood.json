@@ -2,7 +2,7 @@
  {
   "name": "採血例は429点になる",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -96,7 +96,7 @@
      "points": 40
     }
    ],
-   "schema": "santei.result/0.1",
+   "schema": "rechner.result/0.1",
    "id": "visit-1",
    "excluded": [],
    "basis": {
@@ -107,7 +107,7 @@
  {
   "name": "内訳に根拠条項が付き、出典を引ける",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -220,7 +220,7 @@
  {
   "name": "当月に血液学的検査の初回日が過ぎていれば304点",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -324,7 +324,7 @@
  {
   "name": "前月の判断料は当月に影響しない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -428,7 +428,7 @@
  {
   "name": "初回実施日が診療日と同じなら初回日を過ぎていない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -532,7 +532,7 @@
  {
   "name": "当日に静脈採取を算定済みなら採取料は0点",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -633,7 +633,7 @@
  {
   "name": "別の日の採取料は影響しない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -734,7 +734,7 @@
  {
   "name": "回路からの採血なら採取料は0点",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -833,7 +833,7 @@
  {
   "name": "ヤッフェ法のクレアチニンは除かれ、理由と条項が付く",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -942,7 +942,7 @@
  {
   "name": "BCP改良法でないアルブミンは除かれる",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1050,7 +1050,7 @@
  {
   "name": "四項目ずつ別の採血なら包括点数にならない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1149,7 +1149,7 @@
  {
   "name": "履歴が無いと決まらない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1231,7 +1231,7 @@
  {
   "name": "履歴の確認範囲が月初を含まないと決まらない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1316,7 +1316,7 @@
  {
   "name": "履歴の確認範囲が当日を含まないと採取料が決まらない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1401,7 +1401,7 @@
  {
   "name": "判断料の履歴の欄が無ければ0件とみなさない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1485,7 +1485,7 @@
  {
   "name": "測定法が無いと決まらない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1571,7 +1571,7 @@
  {
   "name": "測定法が要る検査が無ければ測定法は要らない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1658,7 +1658,7 @@
  {
   "name": "回路採血かどうかが不明なら決まらない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1742,7 +1742,7 @@
  {
   "name": "年齢が無いと決まらない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {},
@@ -1825,7 +1825,7 @@
  {
   "name": "ほかの包括が無いことの確認が要る",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1909,7 +1909,7 @@
  {
   "name": "採取の方法が無いと決まらない",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -1993,7 +1993,7 @@
  {
   "name": "足りない事実は一度に全部返す",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {},
@@ -2081,7 +2081,7 @@
  {
   "name": "6歳未満は理由を付けて未対応と返す",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2124,7 +2124,7 @@
  {
   "name": "6歳は対象になる",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2223,7 +2223,7 @@
  {
   "name": "入院は未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2308,7 +2308,7 @@
  {
   "name": "保険診療でなければ未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2393,7 +2393,7 @@
  {
   "name": "ほかの包括があれば未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2478,7 +2478,7 @@
  {
   "name": "静脈以外の採取は未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2563,7 +2563,7 @@
  {
   "name": "範囲外の検査は未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2654,7 +2654,7 @@
  {
   "name": "同じ採血での同じ検査の反復は未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2744,7 +2744,7 @@
  {
   "name": "血算の反復は未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2834,7 +2834,7 @@
  {
   "name": "検査が無ければ未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2871,7 +2871,7 @@
  {
   "name": "算定できる検査が残らなければ未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -2915,7 +2915,7 @@
  {
   "name": "規則を確認していない月は未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-11-01",
    "patient": {
@@ -3000,7 +3000,7 @@
  {
   "name": "未対応の理由があれば足りない事実も添える",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {},
@@ -3088,7 +3088,7 @@
  {
   "name": "存在しない日付は不正",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-32",
    "patient": {
@@ -3168,7 +3168,7 @@
  {
   "name": "形の違う日付は不正",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "20261022",
    "patient": {
@@ -3248,7 +3248,7 @@
  {
   "name": "負の年齢は不正",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -3328,7 +3328,7 @@
  {
   "name": "知らない版の要求は不正",
   "request": {
-   "schema": "santei.request/9",
+   "schema": "rechner.request/9",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -3408,7 +3408,7 @@
  {
   "name": "検査の id の重複は不正",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -3488,7 +3488,7 @@
  {
   "name": "知らない判断料の区分は不正",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -3573,7 +3573,7 @@
  {
   "name": "確認範囲の前後が逆なら不正",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -3653,7 +3653,7 @@
  {
   "name": "測定法の値が知らないものなら不正",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -3733,7 +3733,7 @@
  {
   "name": "知らない項目名は不正（書き誤りを見逃さない）",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {
@@ -3821,7 +3821,7 @@
  {
   "name": "同じ検査を違う測定法で行った場合は未対応",
   "request": {
-   "schema": "santei.request/0.1",
+   "schema": "rechner.request/0.1",
    "id": "visit-1",
    "serviceDate": "2026-10-22",
    "patient": {

@@ -6,7 +6,7 @@
 
 ```json
 {
-  "schema": "santei.request/0.1",
+  "schema": "rechner.request/0.1",
   "id": "visit-1",
   "serviceDate": "2026-10-22",
   "patient": {"ageYears": 40},
@@ -61,7 +61,7 @@
   "excluded": [],
   "id": "visit-1",
   "lines": [{"part": "bloodCount", "points": 21, "rules": ["primary/D005/item/5", "notice/D005/paragraph/4"]}, {"part": "chemistry", "points": 99, "rules": ["unclassified/outpatient-chemistry-composition", "notice/D007/paragraph/4"]}, {"part": "judgment", "points": 269, "rules": ["unclassified/outpatient-judgment-composition", "notice/D026/paragraph/2"]}, {"part": "collection", "points": 40, "rules": ["unclassified/outpatient-collection-composition"]}],
-  "schema": "santei.result/0.1",
+  "schema": "rechner.result/0.1",
   "sources": {"notice/D005/paragraph/4": {"document": "保医発0305第6号・別添1", "edition": "2026-10-07訂正後", "location": "PDF338頁 D005(4)", "url": "https://www.mhlw.go.jp/content/12400000/001757385.pdf"}},
   "status": "determined",
   "total": 429

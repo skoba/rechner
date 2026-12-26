@@ -3,7 +3,7 @@ import Sanri.CaseStudies.OutpatientBloodTests
 /-! sanri の `assess` は、答えが無いとき `none` だけを返す。
 ここでは `none` の理由を列挙し、理由が無いことと答えがあることの同値を証明する。
 これにより「答えも理由も返らない」状態が起こらない。 -/
-namespace Santei
+namespace Rechner
 
 open Sanri.CaseStudies.OutpatientBloodTests
 open Sanri.MedicalFee
@@ -101,4 +101,4 @@ theorem assessed_is_unique {c : Context} {b : Breakdown} (h : assess c = some b)
   ⟨(assessed_iff c b).mpr h, fun _ ho =>
     Option.some.inj ((satisfies_implies_assessed ho).symm.trans h)⟩
 
-end Santei
+end Rechner

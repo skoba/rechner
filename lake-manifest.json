@@ -11,6 +11,6 @@
    "inputRev": "1e93851519e492ca583b2862781b6b0c1c935d7c",
    "inherited": false,
    "configFile": "lakefile.toml"}],
- "name": "«santei-engine»",
+ "name": "«rechner»",
  "lakeDir": ".lake",
  "fixedToolchain": false}
